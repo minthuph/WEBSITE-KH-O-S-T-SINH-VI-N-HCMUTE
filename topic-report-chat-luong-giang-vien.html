@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo cáo Chất lượng giảng viên</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="report-page">
+        <header class="report-header">
+            <div>
+                <p class="report-label">Báo cáo chi tiết</p>
+                <h1 id="report-title">Báo cáo Chất lượng giảng viên</h1>
+                <p id="report-subtitle" class="report-subtitle">Đang tải dữ liệu khảo sát...</p>
+            </div>
+            <a class="cta-btn report-back-btn" href="stats.html">Quay lại bảng thống kê</a>
+        </header>
+
+        <section class="report-summary">
+            <div class="report-card report-card-primary">
+                <span class="report-card-label">Tổng phiếu</span>
+                <strong id="report-total">0</strong>
+            </div>
+            <div class="report-card report-card-secondary">
+                <span class="report-card-label">Chủ đề</span>
+                <strong id="report-topic">Chất lượng giảng viên</strong>
+            </div>
+            <div class="report-card report-card-accent">
+                <span class="report-card-label">Mức phản hồi</span>
+                <strong id="report-response">0%</strong>
+            </div>
+        </section>
+
+        <section class="report-charts">
+            <div id="report-charts-container" class="report-charts-container"></div>
+        </section>
+
+        <div id="report-error" class="topic-drilldown-empty" style="display:none; margin-top: 30px;"></div>
+    </div>
+
+    <script>
+      window.fixedReportTopic = 'Chất lượng giảng viên';
+    </script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+    <script src="report.js"></script>
+</body>
+</html>

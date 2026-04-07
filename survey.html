@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HCMUTE Survey System - Khảo sát</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen" class="screen active">
+        <div class="login-header-top">
+        <img src="Logo HCM-UTE.png" alt="Logo HCMUTE" class="login-logo-img">
+        <div class="login-header-text">
+            <h1 class="school-name-bold">HỆ THỐNG KHẢO SÁT</h1>
+            <p class="school-name-italic">Trường Đại học Công nghệ Kỹ thuật TP.HCM</p>
+        </div>
+    </div>
+        <div class="login-box">
+            <h2>Hệ thống Khảo sát Sinh viên</h2>
+            <p>Vui lòng đăng nhập bằng Mã số sinh viên</p>
+            <div class="custom-login-form">
+                <input type="text" id="username-input" placeholder="Nhập MSSV (VD: 21110001)">
+                <input type="password" id="password-input" placeholder="Mật khẩu">
+                <button id="login-btn" class="cta-btn login-submit-btn">Đăng nhập</button>
+            </div>
+            <p id="login-error" class="error-msg"></p>
+        </div>
+    </div>
+
+    <div id="app-screen" class="screen">
+        
+        <header class="site-header">
+            
+                <a href="index.html"><img id="school-logo" src="Screenshot 2026-03-28 145247.png" alt="School Logo" class="logo-circle" title="Nhấn vào đây để về trang chủ"></a>
+                
+    
+        </header>
+
+        <nav>
+            <div class="nav-container">
+                <a class="tab-btn active" data-target="tab-home" href="index.html">Trang chủ</a>
+                <a class="tab-btn" data-target="tab-survey" id="nav-survey-btn" href="survey.html">Làm khảo sát</a>
+                <a class="tab-btn" data-target="tab-stats" href="stats.html">Thống kê</a>
+                <a class="tab-btn" data-target="tab-ranking" href="ranking.html">Xếp hạng</a>
+                <a class="tab-btn" data-target="tab-contact" href="contact.html">Liên hệ</a>
+                <button id="logout-btn">Đăng xuất</button>
+            </div>
+        </nav>
+
+        <div class="marquee">
+            <p>Đây là trang khảo sát ý kiến sinh viên để khảo sát ý kiến các bạn sinh viên cảm thấy trường Đại học Công nghệ Kỹ thuật TP.HCM như thế nào sau 1 thời gian các bạn học</p>
+        </div>
+
+        <div class="layout-container">
+            
+            <main>
+                <section id="tab-survey" class="tab-content active">
+                    <h2 class="section-title">Chọn chủ đề khảo sát</h2>
+                    <div id="survey-categories" class="survey-grid survey-grid-2x2">
+                        <article class="survey-card survey-card-box" data-survey="facility">
+                            <div class="corner-text">Chưa làm khảo sát</div>
+                            <div class="bottom-text" style="display: none;">Khảo sát bổ sung</div>
+                            <div class="survey-icon">🏢</div>
+                            <div class="survey-text">Cơ sở vật chất</div>
+                            <div class="survey-progress-wrapper">
+                                <div class="survey-progress-bar" data-survey="facility"></div>
+                            </div>
+                        </article>
+                        <article class="survey-card survey-card-box" data-survey="teacher">
+                            <div class="corner-text">Chưa làm khảo sát</div>
+                            <div class="bottom-text" style="display: none;">Khảo sát bổ sung</div>
+                            <div class="survey-icon">👨‍🏫</div>
+                            <div class="survey-text">Chất lượng giảng viên</div>
+                            <div class="survey-progress-wrapper">
+                                <div class="survey-progress-bar" data-survey="teacher"></div>
+                            </div>
+                        </article>
+                        <article class="survey-card survey-card-box" data-survey="library">
+                            <div class="corner-text">Chưa làm khảo sát</div>
+                            <div class="bottom-text" style="display: none;">Khảo sát bổ sung</div>
+                            <div class="survey-icon">📚</div>
+                            <div class="survey-text">Khu vực thư viện</div>
+                            <div class="survey-progress-wrapper">
+                                <div class="survey-progress-bar" data-survey="library"></div>
+                            </div>
+                        </article>
+                        <article class="survey-card survey-card-box" data-survey="dining">
+                            <div class="corner-text">Chưa làm khảo sát</div>
+                            <div class="bottom-text" style="display: none;">Khảo sát bổ sung</div>
+                            <div class="survey-icon">🍜</div>
+                            <div class="survey-text">Khu vực ăn uống</div>
+                            <div class="survey-progress-wrapper">
+                                <div class="survey-progress-bar" data-survey="dining"></div>
+                            </div>
+                        </article>
+                    </div>
+                    <div style="margin: 24px 0; text-align: center;">
+                        <button id="review-results-btn" class="cta-btn" style="padding: 12px 24px; font-size: 16px;">Xem lại kết quả khảo sát</button>
+                    </div>
+
+                    <div id="active-survey" style="display: none;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 15px;">
+                            <h2 id="survey-title" style="margin-bottom: 0;">Tiêu đề khảo sát</h2>
+                            <button onclick="goBackToCategories()" class="cta-btn" style="background: #ffc107; color: #000; font-size: 14px; padding: 10px 20px; border: none; white-space: nowrap;">Quay lại</button>
+                        </div>
+                        <div class="progress-bar"><div class="progress" id="survey-progress"></div></div>
+                        <div id="question-container"></div>
+                        <button id="submit-survey-btn" class="cta-btn" style="display:none;" onclick="submitSurvey()">Hoàn thành & Nhận 100 EXP</button>
+                    </div>
+                </section>
+            </main>
+
+            <aside>
+                <div class="sidebar-widget">
+                    <h3>👤 Hồ sơ của bạn</h3>
+                    <p>MSSV: <strong id="profile-mssv">Đang tải...</strong></p>
+                    <p>Điểm hiện tại: <strong id="profile-exp" class="exp-text">0 EXP</strong></p>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h3>📊 Thống kê nhanh</h3>
+                    <ul>
+                        <li><span class="stat-label">Khảo sát hoàn thành:</span> <strong style="color: #27ae60;">0/4</strong></li>
+                        <li><span class="stat-label">Tổng EXP nhận:</span> <strong style="color: #e67e22;">0</strong></li>
+                        <li><span class="stat-label">Xếp hạng hiện tại:</span> <strong style="color: #2980b9;">-/-</strong></li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-widget">
+                    <h3>📰 Bảng tin mới</h3>
+                    <ul>
+                        <li><small>🟢 Mới nhất:</small> Khảo sát căn tin đã mở!</li>
+                        <li><small>⭐ Hôm qua:</small> Cập nhật bảng xếp hạng tuần.</li>
+                        <li><small>📢 Hôm kia:</small> Kết quả khảo sát CSVC được công bố.</li>
+                        <li><small>🎉 Sự kiện:</small> Công bố top 10 sinh viên tích cực!</li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h3>🏆 Top 3 xếp hạng</h3>
+                    <ul style="padding-left: 0 !important;">
+                        <li style="display: flex; align-items: center; gap: 10px; border: none !important; padding: 8px 0 !important; margin: 8px 0 !important;">
+                            <span style="font-size: 20px; color: #f39c12;">🥇</span>
+                            <span><strong>-</strong> - 0 EXP</span>
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 10px; border: none !important; padding: 8px 0 !important; margin: 8px 0 !important;">
+                            <span style="font-size: 20px; color: #95a5a6;">🥈</span>
+                            <span><strong>-</strong> - 0 EXP</span>
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 10px; border: none !important; padding: 8px 0 !important; margin: 8px 0 !important;">
+                            <span style="font-size: 20px; color: #cd7f32;">🥉</span>
+                            <span><strong>-</strong> - 0 EXP</span>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Bản quyền thuộc về Nhóm 11(HMT)❤️.</p>
+        </footer>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
